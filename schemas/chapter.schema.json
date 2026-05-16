@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://luffa-superbox-book-skills/schemas/chapter.schema.json",
+  "title": "Chapter",
+  "description": "An interactive-book chapter. Combines a few notes / concept cards with a counter-intuitive twist quiz.",
+  "type": "object",
+  "required": ["id", "title", "oneLine", "notes", "twist"],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Chapter number, 1-based."
+    },
+    "part": {
+      "type": "string",
+      "description": "Optional 'part' label if the book groups chapters (e.g. '第一部分 · 来自过去的经验')."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Chapter title in the book's primary language."
+    },
+    "title_en": {
+      "type": "string",
+      "description": "Optional English title. Used by the i18n layer if locale='en'."
+    },
+    "oneLine": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 200,
+      "description": "A single sentence that captures the chapter's central claim. Shown on the index page chapter card."
+    },
+    "duration": {
+      "type": "string",
+      "description": "Estimated reading time, e.g. '8 分钟'."
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Cognitive load, 1=easiest, 5=hardest."
+    },
+    "notes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 10,
+      "description": "6-8 note cards is the sweet spot. Each card is one bite-size insight tied to the chapter.",
+      "items": { "$ref": "#/definitions/note" }
+    },
+    "twist": {
+      "$ref": "#/definitions/twist",
+      "description": "The 'counter-intuitive' element. This is the highest-leverage content per chapter."
+    },
+    "linkSim": {
+      "type": "object",
+      "description": "Optional cross-link to a simulator. After reading the twist, user is prompted to verify it in the named simulator.",
+      "required": ["sim"],
+      "properties": {
+        "sim": {
+          "type": "string",
+          "description": "The simulator key registered in data/simulators.js (e.g. 'npv', 'irr', 'bsm')."
+        },
+        "scenario": {
+          "type": "string",
+          "description": "Optional scenario name to auto-load when jumping to the simulator."
+        }
+      }
+    },
+    "related": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "description": "Optional list of related chapter ids."
+    }
+  },
+  "definitions": {
+    "note": {
+      "type": "object",
+      "required": ["type", "title", "body"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["insight", "data", "case", "framework", "warning", "quote"],
+          "description": "Card visual category. 'insight' = blue 💡, 'data' = green 📊, 'case' = brown 📜, 'framework' = gold 🧭, 'warning' = red ⚠️, 'quote' = purple 💬."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "body": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 400,
+          "description": "The card body. Keep under ~120 字 (≈ 60-80 English words) so it fits one screen."
+        }
+      }
+    },
+    "twist": {
+      "type": "object",
+      "required": ["hook", "body", "quiz"],
+      "properties": {
+        "hook": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 60,
+          "description": "The headline 'counter-intuitive' claim. Short and punchy. E.g. '经济最差的时候是最差的买点 — 错。'"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 30,
+          "maxLength": 400,
+          "description": "The full explanation: what most people assume, the data/case showing the truth, the mechanism. This is shown AFTER the user answers the quiz."
+        },
+        "quiz": {
+          "$ref": "#/definitions/quiz"
+        }
+      }
+    },
+    "quiz": {
+      "type": "object",
+      "required": ["q", "options", "why"],
+      "properties": {
+        "q": {
+          "type": "string",
+          "minLength": 8,
+          "description": "Single question, three choices."
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["t", "correct"],
+            "properties": {
+              "t": { "type": "string" },
+              "correct": { "type": "boolean" }
+            }
+          }
+        },
+        "why": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Explanation shown after the user picks. This is the teaching moment — tell them why most people pick wrong and what the data shows."
+        }
+      }
+    }
+  }
+}

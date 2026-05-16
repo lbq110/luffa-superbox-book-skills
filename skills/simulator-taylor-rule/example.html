@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>simulator-taylor-rule · 预览</title>
+<style>
+  :root { --bg:#0a1628;--card:#102a4d;--border:#1f3a5f;--text:#e8edf5;--muted:#7a8aa3;--accent:#f0b429;--green:#22c55e;--red:#ef4444; }
+  *{box-sizing:border-box;} body{margin:0;padding:40px 16px;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,"PingFang SC",sans-serif;display:flex;justify-content:center;}
+  .phone{width:380px;background:var(--bg);padding:20px 16px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+  .tag{background:var(--accent);color:var(--bg);font-size:10px;padding:2px 8px;border-radius:6px;font-weight:600;}
+  .card-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .card-title{font-size:15px;font-weight:600;} .body{color:#cbd5e1;font-size:13px;}
+  .muted{color:var(--muted);} .accent{color:var(--accent);font-weight:600;}
+  .pill{display:inline-block;padding:6px 12px;background:var(--bg);border:1px solid var(--border);border-radius:100px;color:#cbd5e1;font-size:12px;margin:3px 4px 3px 0;}
+  .pill.active{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600;}
+  .big{font-size:40px;font-weight:700;color:var(--accent);letter-spacing:1px;}
+  .row-input{display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px;}
+  .slider-track{height:6px;background:var(--border);border-radius:3px;position:relative;}
+  .slider-fill{position:absolute;left:0;top:0;height:6px;background:var(--accent);border-radius:3px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;} td{padding:8px 0;border-top:1px solid var(--border);}
+  .stack { display: flex; gap: 4px; margin: 12px 0 8px; height: 22px; border-radius: 6px; overflow: hidden; }
+  .stack-seg { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: #0a1628; }
+</style></head><body><div class="phone">
+
+  <div class="card"><div class="card-h"><span class="tag">Taylor</span><span class="card-title">泰勒规则 · 利率应该是多少</span></div>
+    <div class="body">公式: <span class="accent">i = r* + π + α(π−π*) + β(y−y*)</span> · 拖滑块,看 Fed 当下是鸽派偏离还是鹰派偏离 —— 偏差方向往往预示下一个周期。</div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">情景模板</div>
+    <div style="margin-top:8px;">
+      <span class="pill">Fed 2020 鸽派</span>
+      <span class="pill active">2022 通胀冲击</span>
+      <span class="pill">2024 软着陆</span>
+      <span class="pill">1980 沃尔克</span>
+    </div>
+    <div class="muted" style="font-size:11px;margin-top:10px;">俄乌战 + 供应链冲击。π=7%, gap=+1.5pp, 实际 Fed Funds=4.5%。</div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">参数</div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">当前通胀 π</span><span class="accent">7.0%</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:58%;"></div></div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">通胀目标 π*</span><span class="accent">2.0%</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:40%;"></div></div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">产出缺口 y-y*</span><span class="accent">+1.5pp</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:65%;"></div></div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">自然利率 r*</span><span class="accent">0.5%</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:30%;"></div></div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">泰勒规则建议</div>
+    <div style="margin-top:10px;"><span class="big">9.75%</span><span class="muted" style="margin-left:8px;font-size:12px;">vs 实际 4.5%</span></div>
+    <!-- Stacked bar showing contributions -->
+    <div class="stack">
+      <div class="stack-seg" style="background:#7a8aa3;width:5%;">r*</div>
+      <div class="stack-seg" style="background:#22c55e;width:72%;">π 7.0</div>
+      <div class="stack-seg" style="background:#f0b429;width:15%;">π-gap</div>
+      <div class="stack-seg" style="background:#ef4444;width:8%;">y-gap</div>
+    </div>
+    <div class="muted" style="font-size:11px;">0.5% + 7.0% + 0.5×(7-2) + 0.5×1.5 = 9.75%</div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">分项拆解</div>
+    <table>
+      <tr><td class="muted">自然利率 r*</td><td class="accent">0.50%</td></tr>
+      <tr><td class="muted">通胀本身 π</td><td class="accent">+7.00%</td></tr>
+      <tr><td class="muted">通胀缺口 α·(π−π*)</td><td class="accent">+2.50%</td></tr>
+      <tr><td class="muted">产出缺口 β·(y−y*)</td><td class="accent">+0.75%</td></tr>
+      <tr><td class="muted">实际 Fed Funds</td><td><span style="color:#ef4444;font-weight:600;">4.50% (偏差 -5.25pp)</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">关键观察</div>
+    <div class="body">🕊️ 实际利率比泰勒规则建议低 <span class="accent">5.25pp</span> —— Fed 鸽派偏离很大。这是 2021-2022 资产泡沫的前夜。等到 2023 年 Fed 追加息到 5.25%,仍然没有完全跟上泰勒规则。</div>
+  </div>
+
+</div></body></html>

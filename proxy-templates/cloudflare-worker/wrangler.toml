@@ -1,0 +1,7 @@
+name = "book-data-proxy"
+main = "proxy.js"
+compatibility_date = "2024-11-06"
+
+# Free plan: 100k requests/day, 50ms CPU/request. More than enough for a book.
+
+# Edge cache is automatic; no kv binding needed for the proxy itself.

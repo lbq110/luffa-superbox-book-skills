@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>simulator-payoff-multileg · 预览</title>
+<style>
+  :root { --bg:#0a1628;--card:#102a4d;--border:#1f3a5f;--text:#e8edf5;--muted:#7a8aa3;--accent:#f0b429;--green:#22c55e;--red:#ef4444; }
+  *{box-sizing:border-box;} body{margin:0;padding:40px 16px;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,"PingFang SC",sans-serif;display:flex;justify-content:center;}
+  .phone{width:380px;background:var(--bg);padding:20px 16px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+  .tag{background:var(--accent);color:var(--bg);font-size:10px;padding:2px 8px;border-radius:6px;font-weight:600;}
+  .card-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .card-title{font-size:15px;font-weight:600;} .body{color:#cbd5e1;font-size:13px;}
+  .muted{color:var(--muted);} .accent{color:var(--accent);font-weight:600;}
+  .green{color:var(--green);font-weight:600;} .red{color:var(--red);font-weight:600;}
+  .pill{display:inline-block;padding:6px 12px;background:var(--bg);border:1px solid var(--border);border-radius:100px;color:#cbd5e1;font-size:12px;margin:3px 4px 3px 0;}
+  .pill.active{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600;}
+  .big{font-size:40px;font-weight:700;color:var(--green);letter-spacing:1px;}
+  .row-input{display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px;}
+  .slider-track{height:6px;background:var(--border);border-radius:3px;position:relative;}
+  .slider-fill{position:absolute;left:0;top:0;height:6px;background:var(--accent);border-radius:3px;}
+  .slider-knob{position:absolute;top:-5px;width:16px;height:16px;background:var(--accent);border-radius:50%;}
+  table{width:100%;border-collapse:collapse;font-size:13px;} td{padding:10px 0;border-top:1px solid var(--border);}
+  /* Stylized "payoff curve" — pure CSS, just for the preview */
+  .curve {
+    position: relative; height: 120px; background: var(--bg);
+    border: 1px solid var(--border); border-radius: 10px; margin-top: 12px;
+    overflow: hidden;
+  }
+  .zero-line { position: absolute; left: 8px; right: 8px; top: 60%; height: 1px; background: var(--border); }
+  .curve-line {
+    position: absolute; left: 8px; right: 8px; top: 60%; height: 2px;
+    background: linear-gradient(90deg, var(--red) 0%, var(--red) 33%, var(--green) 33%, var(--green) 66%, var(--green) 100%);
+    clip-path: polygon(0 50%, 33% 50%, 100% -200%, 100% 100%, 0 100%);
+  }
+  .curve svg { position:absolute; inset: 0; }
+</style></head><body><div class="phone">
+
+  <div class="card"><div class="card-h"><span class="tag">Payoff</span><span class="card-title">期权损益 · 多腿组合</span></div>
+    <div class="body">公式: <span class="accent">P&amp;L(S_T) = Σ_legs payoff(S_T)</span> · 单腿无限风险 vs 价差有限风险 vs 跨式波动率多头,三种心态完全不同。</div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">情景模板</div>
+    <div style="margin-top:8px;">
+      <span class="pill">Long Call</span>
+      <span class="pill active">Bull Call Spread</span>
+      <span class="pill">Long Straddle</span>
+      <span class="pill">Short Call (裸)</span>
+    </div>
+    <div class="muted" style="font-size:11px;margin-top:10px;">看涨但有顶 · K1=100 long $5, K2=110 short $2, net debit $3。</div>
+  </div>
+
+  <!-- "Payoff curve" — SVG sketch, just illustrative -->
+  <div class="card"><div class="card-title" style="font-size:13px;">损益曲线</div>
+    <div class="curve">
+      <svg viewBox="0 0 360 120" preserveAspectRatio="none" width="100%" height="100%">
+        <line x1="0" y1="80" x2="360" y2="80" stroke="#1f3a5f" stroke-width="1" stroke-dasharray="3,3"/>
+        <!-- bull call payoff: flat -3 from x=0 to x=160 (K1), rising to +7 at x=240 (K2), flat after -->
+        <polyline points="0,103 160,103 240,40 360,40" fill="none" stroke="#f0b429" stroke-width="2.5"/>
+        <!-- shaded green area above zero -->
+        <polygon points="200,80 240,40 360,40 360,80" fill="rgba(34,197,94,0.18)"/>
+        <!-- shaded red area below zero -->
+        <polygon points="0,80 0,103 200,103 200,80" fill="rgba(239,68,68,0.18)"/>
+        <!-- current ST marker -->
+        <line x1="216" y1="0" x2="216" y2="120" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="220" y="14" fill="#3b82f6" font-size="9">ST=108</text>
+        <!-- breakeven marker -->
+        <line x1="200" y1="0" x2="200" y2="120" stroke="#7a8aa3" stroke-width="1" stroke-dasharray="2,2"/>
+        <text x="160" y="118" fill="#7a8aa3" font-size="9">BE=103</text>
+        <!-- K1, K2 labels -->
+        <text x="155" y="118" fill="#7a8aa3" font-size="9">K1</text>
+        <text x="240" y="118" fill="#7a8aa3" font-size="9">K2</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">参数</div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">到期价 S_T</span><span class="accent">$108</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:63%;"></div><div class="slider-knob" style="left:calc(63% - 8px);"></div></div>
+    <div class="muted" style="font-size:11px;margin-top:14px;">K1=100, K2=110, premium1=$5, premium2=$2</div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">实时损益</div>
+    <div style="margin-top:10px;"><span class="big">+5.00</span><span class="muted" style="margin-left:8px;font-size:12px;">@ S_T = $108</span></div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">关键点</div>
+    <table>
+      <tr><td class="muted">盈亏平衡</td><td class="accent">$103.00</td></tr>
+      <tr><td class="muted">最大盈利</td><td class="green">+$7.00 (S_T ≥ 110)</td></tr>
+      <tr><td class="muted">最大亏损</td><td class="red">-$3.00 (S_T ≤ 100)</td></tr>
+    </table>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">关键观察</div>
+    <div class="body">↔️ 价差策略 · 风险有限、回报也有限。最大盈亏比 = 2.33。比裸卖 call 安全得多 —— "封顶"换"封底"。</div>
+  </div>
+
+</div></body></html>

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://luffa-superbox-book-skills/schemas/scenario.schema.json",
+  "title": "Scenario",
+  "description": "A preset parameter pack a simulator can one-click load. Design rule: scenario outcomes should span a wide range so user sees an obvious reframe.",
+  "type": "object",
+  "required": ["name", "desc", "params"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Scenario label shown on the button. Keep ≤ 6 characters where possible."
+    },
+    "desc": {
+      "type": "string",
+      "minLength": 10,
+      "description": "One-line story explaining the scenario, referencing a book chapter/case when relevant."
+    },
+    "params": {
+      "type": "object",
+      "description": "Free-form parameter object. Shape is simulator-specific; the simulator decides how to apply it."
+    },
+    "expected": {
+      "description": "Optional teaching value. The headline outcome the user should see after the scenario loads. Used by 'dynamic insight' logic.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string" },
+        "value": { "type": ["number", "string"] }
+      }
+    },
+    "predict": {
+      "type": "object",
+      "description": "Optional predict-then-reveal hook. When the scenario loads, pop a modal first asking the user to predict the outcome.",
+      "required": ["question", "options", "correctIdx"],
+      "properties": {
+        "question": { "type": "string" },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "items": { "type": "string" }
+        },
+        "correctIdx": { "type": "integer", "minimum": 0 },
+        "contextLine": { "type": "string" }
+      }
+    },
+    "reveal": {
+      "type": "object",
+      "description": "Optional reveal modal shown after predict.",
+      "properties": {
+        "title": { "type": "string" },
+        "delta": { "type": "string" },
+        "explain": { "type": "string" },
+        "twist": { "type": "string" }
+      }
+    }
+  }
+}

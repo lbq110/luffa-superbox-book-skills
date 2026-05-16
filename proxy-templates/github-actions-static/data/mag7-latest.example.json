@@ -1,0 +1,12 @@
+{
+  "updated": "2026-05-15T16:47:57.906Z",
+  "data": {
+    "AAPL":  { "symbol": "AAPL",  "price": 188.55, "changePct":  1.23, "time": "2026-05-15T20:00:00.000Z" },
+    "MSFT":  { "symbol": "MSFT",  "price": 412.10, "changePct":  0.45, "time": "2026-05-15T20:00:00.000Z" },
+    "GOOGL": { "symbol": "GOOGL", "price": 152.30, "changePct": -0.30, "time": "2026-05-15T20:00:00.000Z" },
+    "AMZN":  { "symbol": "AMZN",  "price": 178.92, "changePct":  0.88, "time": "2026-05-15T20:00:00.000Z" },
+    "META":  { "symbol": "META",  "price": 475.20, "changePct":  2.15, "time": "2026-05-15T20:00:00.000Z" },
+    "NVDA":  { "symbol": "NVDA",  "price": 920.50, "changePct":  3.40, "time": "2026-05-15T20:00:00.000Z" },
+    "TSLA":  { "symbol": "TSLA",  "price": 175.66, "changePct": -1.20, "time": "2026-05-15T20:00:00.000Z" }
+  }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>simulator-wacc-capm · 预览</title>
+<style>
+  :root { --bg:#0a1628;--card:#102a4d;--border:#1f3a5f;--text:#e8edf5;--muted:#7a8aa3;--accent:#f0b429;--green:#22c55e;--red:#ef4444; }
+  *{box-sizing:border-box;} body{margin:0;padding:40px 16px;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,"PingFang SC",sans-serif;display:flex;justify-content:center;}
+  .phone{width:380px;background:var(--bg);padding:20px 16px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+  .tag{background:var(--accent);color:var(--bg);font-size:10px;padding:2px 8px;border-radius:6px;font-weight:600;}
+  .card-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .card-title{font-size:15px;font-weight:600;} .body{color:#cbd5e1;font-size:13px;}
+  .muted{color:var(--muted);} .accent{color:var(--accent);font-weight:600;}
+  .green{color:var(--green);font-weight:600;} .red{color:var(--red);font-weight:600;}
+  .pill{display:inline-block;padding:6px 12px;background:var(--bg);border:1px solid var(--border);border-radius:100px;color:#cbd5e1;font-size:12px;margin:3px 4px 3px 0;}
+  .pill.active{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600;}
+  .big{font-size:40px;font-weight:700;color:var(--accent);letter-spacing:1px;}
+  .row-input{display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px;}
+  .slider-track{height:6px;background:var(--border);border-radius:3px;position:relative;}
+  .slider-fill{position:absolute;left:0;top:0;height:6px;background:var(--accent);border-radius:3px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;} th{text-align:left;color:var(--muted);font-weight:400;font-size:11px;padding:6px 0;} td{padding:8px 0;border-top:1px solid var(--border);}
+</style></head><body><div class="phone">
+
+  <div class="card"><div class="card-h"><span class="tag">WACC</span><span class="card-title">加权平均资本成本</span></div>
+    <div class="body">公式: <span class="accent">WACC = (E/V)·Re + (D/V)·Rd·(1-t)</span> · CAPM: Re = Rf + β·ERP。估值的门槛回报,LBO / NPV / DCF 的分母。</div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">情景模板</div>
+    <div style="margin-top:8px;"><span class="pill">轻资产 SaaS</span><span class="pill active">现金奶牛蓝筹</span><span class="pill">杠杆 LBO</span><span class="pill">新兴市场高 β</span></div>
+    <div class="muted" style="font-size:11px;margin-top:10px;">稳定杠杆,低 β。E=60 D=40 β=0.8 Rd=5%。</div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">参数</div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">股权 E</span><span class="accent">60%</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:60%;"></div></div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">债务 D</span><span class="accent">40%</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:44%;"></div></div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">股权 β</span><span class="accent">0.8</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:22%;"></div></div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">税率</span><span class="accent">25%</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:72%;"></div></div>
+    <div class="muted" style="font-size:11px;margin-top:14px;">Rf=4.5% · ERP=5.5% · Rd=5.0%</div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">实时结果</div>
+    <div style="margin-top:10px;"><span class="big">6.91%</span></div>
+    <div class="muted" style="font-size:11px;margin-top:6px;">Re=8.9%  Rd(税后)=3.75%</div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">D/E 杠杆敏感性</div>
+    <table>
+      <tr><th>D 占比</th><th>WACC</th></tr>
+      <tr><td><span class="pill" style="margin:0;">D=0%</span></td><td class="muted">8.90%</td></tr>
+      <tr><td><span class="pill" style="margin:0;">D=20%</span></td><td class="muted">7.89%</td></tr>
+      <tr><td><span class="pill active" style="margin:0;">D=40%</span></td><td class="muted">6.91%</td></tr>
+      <tr><td><span class="pill" style="margin:0;">D=60%</span></td><td class="muted">5.93%</td></tr>
+      <tr><td><span class="pill" style="margin:0;">D=80%</span></td><td class="green">4.95% ★</td></tr>
+    </table>
+    <div class="muted" style="font-size:11px;margin-top:8px;">税盾让债务越多 WACC 越低 — 但教科书没告诉你的是,β 会随杠杆上升,真实世界这条线在 D ≈ 50-60% 后会反向上翘。</div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">关键观察</div>
+    <div class="body">⚠️ WACC = 6.91%,低于 8% 的"教材区间"。资本市场对这家公司极度宽容(可能因为 β 假设过低 或 杠杆假设过高)。在这种 WACC 下,几乎任何 NPV > 0 的项目都会被批 —— 反过来稀释了资本配置纪律。</div>
+  </div>
+
+</div></body></html>

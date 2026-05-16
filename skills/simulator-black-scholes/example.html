@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>simulator-black-scholes · 预览</title>
+<style>
+  :root { --bg:#0a1628;--card:#102a4d;--border:#1f3a5f;--text:#e8edf5;--muted:#7a8aa3;--accent:#f0b429;--green:#22c55e;--red:#ef4444; }
+  *{box-sizing:border-box;} body{margin:0;padding:40px 16px;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,"PingFang SC",sans-serif;display:flex;justify-content:center;}
+  .phone{width:380px;background:var(--bg);padding:20px 16px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+  .tag{background:var(--accent);color:var(--bg);font-size:10px;padding:2px 8px;border-radius:6px;font-weight:600;}
+  .card-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .card-title{font-size:15px;font-weight:600;} .body{color:#cbd5e1;font-size:13px;}
+  .muted{color:var(--muted);} .accent{color:var(--accent);font-weight:600;}
+  .pill{display:inline-block;padding:6px 12px;background:var(--bg);border:1px solid var(--border);border-radius:100px;color:#cbd5e1;font-size:12px;margin:3px 4px 3px 0;}
+  .pill.active{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600;}
+  .big{font-size:36px;font-weight:700;color:var(--accent);letter-spacing:1px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .cell{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 10px;text-align:center;}
+  .cell-lab{font-size:10px;color:var(--muted);} .cell-val{font-size:22px;color:var(--accent);font-weight:700;margin-top:2px;}
+  .cell-val.red{color:var(--red);}
+  .row-input{display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px;}
+  .slider-track{height:6px;background:var(--border);border-radius:3px;position:relative;}
+  .slider-fill{position:absolute;left:0;top:0;height:6px;background:var(--accent);border-radius:3px;}
+  table{width:100%;border-collapse:collapse;font-size:13px;} td{padding:8px 0;border-top:1px solid var(--border);}
+</style></head><body><div class="phone">
+
+  <div class="card"><div class="card-h"><span class="tag">BSM</span><span class="card-title">Black-Scholes 期权定价</span></div>
+    <div class="body">公式: <span class="accent">C = S·N(d₁) − K·e^(-rT)·N(d₂)</span> · 5 个输入决定期权值多少钱。反预期:业绩前 IV 飙升,公布后 crush,即使股价大涨期权也可能归零。</div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">情景模板</div>
+    <div style="margin-top:8px;">
+      <span class="pill active">平值 ATM</span>
+      <span class="pill">深度 OTM</span>
+      <span class="pill">深度 ITM</span>
+      <span class="pill">业绩前 IV 飙</span>
+      <span class="pill">业绩后 IV crush</span>
+    </div>
+    <div class="muted" style="font-size:11px;margin-top:10px;">S=K=100, 30 天到期, σ=30%, r=5%。最经典的教材起点。</div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">参数</div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">标的现价 S</span><span class="accent">$100</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:33%;"></div></div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">行权价 K</span><span class="accent">$100</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:33%;"></div></div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">到期天数 T</span><span class="accent">30 d</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:8%;"></div></div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">隐含波动率 σ</span><span class="accent">30%</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:30%;"></div></div>
+    <div class="row-input"><span class="muted" style="font-size:12px;">无风险利率 r</span><span class="accent">5.0%</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:50%;"></div></div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">实时结果</div>
+    <div class="grid3" style="margin-top:12px;">
+      <div class="cell"><div class="cell-lab">Call 价</div><div class="cell-val">$3.50</div></div>
+      <div class="cell"><div class="cell-lab">Put 价</div><div class="cell-val red">$3.09</div></div>
+      <div class="cell"><div class="cell-lab">Call Delta</div><div class="cell-val">0.54</div></div>
+    </div>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">Put-Call Parity 校验</div>
+    <table>
+      <tr><td class="muted">Call − Put</td><td class="accent">$0.41</td></tr>
+      <tr><td class="muted">S − K·e^(-rT)</td><td class="accent">$0.41</td></tr>
+      <tr><td class="muted">误差</td><td class="muted">≈ 0 ✓</td></tr>
+    </table>
+  </div>
+
+  <div class="card"><div class="card-title" style="font-size:13px;">关键观察</div>
+    <div class="body">
+      ↔️ 平值附近 (S/K=1.00) · 时间价值占 100% — 这就是为什么"业绩公布后 IV crush"对 ATM 期权杀伤最大,即使股价朝着你的方向走,IV 下跌可能比 delta 收益更大。
+    </div>
+  </div>
+
+</div></body></html>

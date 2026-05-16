@@ -1,0 +1,23 @@
+<view class="page-wrap">
+  <view class="card">
+    <view class="card-title">反预期总览</view>
+    <view class="card-body">
+      每章一句"以为是 A,其实是 B"。点开题目去原章节先猜再揭晓。
+    </view>
+  </view>
+
+  <view wx:if="{{items.length===0}}" class="card">
+    <view class="card-body muted">还没有章节数据。在 data/chapters.js 里填入第一章后,这里会出现反预期清单。</view>
+  </view>
+
+  <view wx:for="{{items}}" wx:key="id" class="chapter-item" bindtap="open" data-id="{{item.id}}">
+    <view class="row">
+      <view class="chapter-num">第 {{item.id}} 章 · {{item.title}}</view>
+      <text wx:if="{{item.answered}}" class="{{item.correct?'success':'danger'}}" style="font-size:22rpx;">
+        {{item.correct?'✓ 答对':'✗ 答错'}}
+      </text>
+      <text wx:else class="muted" style="font-size:22rpx;">未答</text>
+    </view>
+    <view class="twist-hook">⚡ {{item.hook}}</view>
+  </view>
+</view>

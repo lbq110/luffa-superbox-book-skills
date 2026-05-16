@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>style-financial-quant · 预览</title>
+<style>
+  :root {
+    --bg: #0a1628; --card: #102a4d; --border: #1f3a5f;
+    --text: #e8edf5; --muted: #7a8aa3;
+    --accent: #f0b429; --green: #22c55e; --red: #ef4444; --twist: #a855f7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 16px;
+    background: var(--bg); color: var(--text);
+    font: 14px/1.55 -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+    display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
+  }
+  .phone {
+    width: 360px; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 28px; padding: 20px 16px; min-height: 720px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #102a4d, #0a1628);
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px 18px; margin-bottom: 18px;
+  }
+  .hero-title { font-size: 24px; font-weight: 700; letter-spacing: 1px; }
+  .hero-sub   { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .hero-en    { font-size: 11px; color: var(--accent); margin-top: 8px; font-style: italic; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+  }
+  .card-h { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .tag { background: var(--accent); color: var(--bg); font-size: 10px; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+  .tag-green { background: var(--green); }
+  .tag-twist { background: var(--twist); }
+  .card-title { font-size: 16px; font-weight: 600; }
+  .body { color: #cbd5e1; font-size: 13px; }
+  .muted { color: var(--muted); }
+  .accent { color: var(--accent); font-weight: 600; }
+  .green { color: var(--green); font-weight: 600; }
+  .red   { color: var(--red);   font-weight: 600; }
+  .hook {
+    background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.4);
+    color: #d8b4fe; padding: 8px 12px; border-radius: 8px; font-size: 12px;
+  }
+  .pill {
+    display: inline-block; padding: 6px 12px; background: var(--bg);
+    border: 1px solid var(--border); border-radius: 100px; color: #cbd5e1;
+    font-size: 12px; margin: 3px 4px 3px 0;
+  }
+  .pill.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .big {
+    font-size: 32px; font-weight: 700; color: var(--accent); letter-spacing: 1px;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cell { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+  .cell-label { font-size: 11px; color: var(--muted); }
+  .cell-value { font-size: 18px; color: var(--accent); font-weight: 700; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--muted); font-weight: 400; font-size: 11px; padding: 6px 0; }
+  td { padding: 8px 0; border-top: 1px solid var(--border); }
+  .tabbar {
+    margin-top: 16px; display: flex; gap: 0; padding: 8px 0;
+    background: var(--bg); border-top: 1px solid var(--border);
+    justify-content: space-around;
+  }
+  .tab { font-size: 11px; color: var(--muted); }
+  .tab.sel { color: var(--accent); }
+  h2.section { font-size: 14px; margin: 16px 0 8px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+  <!-- Phone 1 — 首页 -->
+  <div class="phone">
+    <div class="hero">
+      <div class="hero-title">金融周期</div>
+      <div class="hero-sub">捕捉市场的信号与拐点</div>
+      <div class="hero-en">The Long Good Buy · Oppenheimer</div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <span class="tag tag-green">实时</span>
+        <span class="card-title" style="font-size:13px;">当前指标</span>
+        <span class="muted" style="font-size:10px;margin-left:auto;">05-15 14:20</span>
+      </div>
+      <div class="grid2">
+        <div class="cell">
+          <div class="cell-label">10Y 国债</div>
+          <div class="cell-value">4.42<span style="font-size:11px;color:var(--muted);">%</span> <span class="red" style="font-size:10px;">▼0.05</span></div>
+        </div>
+        <div class="cell">
+          <div class="cell-label">10Y-2Y 利差</div>
+          <div class="cell-value">-0.12<span style="font-size:11px;color:var(--muted);">pp</span> <span class="red" style="font-size:10px;">▼0.03</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section">11 章 · 每章一份阅读笔记</h2>
+
+    <div class="card">
+      <div class="muted" style="font-size:11px;">第一部分 · 来自过去的经验</div>
+      <div class="card-title" style="margin-top:6px;">第一章 · 在大环境下把握周期</div>
+      <div class="body muted" style="margin-top:4px;">不论政治经济如何变化,人性驱动的市场周期 100 多年来始终重演。</div>
+      <div class="hook" style="margin-top:10px;">⚡ "经济增长越好,股市表现就越好" — 真的吗?</div>
+    </div>
+
+    <div class="card">
+      <div class="muted" style="font-size:11px;">第二部分 · 周期的解剖</div>
+      <div class="card-title" style="margin-top:6px;">第四章 · 股市周期的四个阶段</div>
+      <div class="body muted" style="margin-top:4px;">绝望 / 希望 / 增长 / 乐观 —— 不同阶段的回报来源完全不同。</div>
+      <div class="hook" style="margin-top:10px;">⚡ "增长期回报最高" — 数据上恰恰相反。</div>
+    </div>
+
+    <div class="tabbar">
+      <div class="tab sel">目录</div>
+      <div class="tab">NPV</div>
+      <div class="tab">IRR</div>
+      <div class="tab">WACC</div>
+      <div class="tab">反预期</div>
+    </div>
+  </div>
+
+  <!-- Phone 2 — NPV simulator -->
+  <div class="phone">
+    <div class="card">
+      <div class="card-h">
+        <span class="tag">NPV</span>
+        <span class="card-title">现金流净现值 · 周期版</span>
+      </div>
+      <div class="body">公式: <span class="accent">NPV = Σ CF_t / (1+r)^t</span> · 折现率 r 跟随周期阶段变。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="font-size:13px;">情景模板</div>
+      <div style="margin-top:8px;">
+        <span class="pill active">希望期反弹</span>
+        <span class="pill">增长期成熟</span>
+        <span class="pill">泡沫追高</span>
+        <span class="pill">科技革命赢家</span>
+      </div>
+      <div class="muted" style="font-size:11px;margin-top:8px;">衰退底部入场,Y2 起强劲反弹。对应表 4.1 希望期 +69%。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="font-size:13px;">基础折现率 (周期中性)</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin:8px 0;">
+        <div class="big">10.0<span style="font-size:14px;">%</span></div>
+        <span class="pill" style="font-size:10px;">📡 用实时 10Y</span>
+      </div>
+      <div style="height:6px;background:var(--border);border-radius:3px;position:relative;">
+        <div style="position:absolute;left:0;top:0;height:6px;width:50%;background:var(--accent);border-radius:3px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="font-size:13px;">同一项目 · 4 阶段 NPV</div>
+      <table>
+        <tr><th>阶段</th><th>折现率</th><th>NPV</th></tr>
+        <tr><td><span class="pill" style="margin:0;">绝望期</span></td><td class="muted">14.0%</td><td class="red">-4.5</td></tr>
+        <tr><td><span class="pill active" style="margin:0;">希望期</span></td><td class="muted">8.0%</td><td class="green">+38.2</td></tr>
+        <tr><td><span class="pill" style="margin:0;">增长期</span></td><td class="muted">10.0%</td><td class="green">+13.7</td></tr>
+        <tr><td><span class="pill" style="margin:0;">乐观期</span></td><td class="muted">8.5%</td><td class="green">+29.4</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="font-size:13px;">关键观察</div>
+      <div class="body">⚡ NPV 在不同周期阶段间的跨度极大 (42.7),说明此项目高度久期敏感 — 估值几乎只是 r 的函数,而非基本面。</div>
+    </div>
+
+    <div class="tabbar">
+      <div class="tab">目录</div>
+      <div class="tab sel">NPV</div>
+      <div class="tab">IRR</div>
+      <div class="tab">WACC</div>
+      <div class="tab">反预期</div>
+    </div>
+  </div>
+
+  <!-- Phone 3 — chapter detail -->
+  <div class="phone">
+    <div class="card">
+      <div class="muted" style="font-size:11px;">第一部分 · 来自过去的经验</div>
+      <div class="card-title" style="margin-top:6px;font-size:18px;">第一章 · 在大环境下把握周期</div>
+      <div class="body muted" style="margin-top:4px;font-size:12px;">不论政治经济如何变化,人性驱动的市场周期 100 多年来始终重演。</div>
+    </div>
+
+    <div class="card" style="background:rgba(59,130,246,0.10);border-color:rgba(59,130,246,0.4);">
+      <div class="muted" style="font-size:11px;">💡 核心洞察</div>
+      <div class="card-title" style="font-size:14px;margin-top:4px;">周期不是经济现象,是心理现象</div>
+      <div class="body" style="font-size:12px;margin-top:4px;">股市周期反映的是投资者对未来现金流的"贴现率 + 增长预期"组合的不断重新定价。</div>
+    </div>
+
+    <div class="card" style="background:rgba(34,197,94,0.10);border-color:rgba(34,197,94,0.4);">
+      <div class="muted" style="font-size:11px;">📊 关键数据</div>
+      <div class="card-title" style="font-size:14px;margin-top:4px;">过去 35 年</div>
+      <div class="body" style="font-size:12px;margin-top:4px;">美国进入 150 年来最长扩张 · 全球 1/4 政府债负利率 · 3 次大衰退。但牛熊模式仍在重复。</div>
+    </div>
+
+    <div class="card" style="border-color:rgba(168,85,247,0.5);">
+      <div class="card-h">
+        <span class="tag tag-twist">反预期</span>
+        <span class="card-title" style="font-size:13px;">先猜再揭晓</span>
+      </div>
+      <div class="hook" style="font-size:13px;">⚡ "经济增长越好,股市表现就越好" — 真的吗?</div>
+      <div class="body" style="margin: 10px 0 8px;">当 GDP 增速创下周期新高,未来 12 月美股最可能?</div>
+      <div style="font-size:12px; padding: 8px; background: var(--bg); border:1px solid var(--border); border-radius:8px; margin-bottom:6px;">A. 继续大涨</div>
+      <div style="font-size:12px; padding: 8px; background: rgba(34,197,94,0.15); border:1px solid var(--green); color: var(--green); border-radius:8px; margin-bottom:6px;">B. 震荡或下跌(已提前定价) ✓</div>
+      <div style="font-size:12px; padding: 8px; background: var(--bg); border:1px solid var(--border); border-radius:8px;">C. 与 GDP 完全一致</div>
+      <div class="body muted" style="margin-top:10px;font-size:11px;">股票是前瞻性资产,定价的是未来现金流贴现。GDP 高点 ≈ 增长二阶导走差。</div>
+    </div>
+
+    <div class="card" style="background:transparent;border:1px solid var(--border);text-align:center;font-size:12px;color:#cbd5e1;">
+      → 用 NPV 模拟器验证一下
+    </div>
+
+    <div class="tabbar">
+      <div class="tab sel">目录</div>
+      <div class="tab">NPV</div>
+      <div class="tab">IRR</div>
+      <div class="tab">WACC</div>
+      <div class="tab">反预期</div>
+    </div>
+  </div>
+
+</body>
+</html>

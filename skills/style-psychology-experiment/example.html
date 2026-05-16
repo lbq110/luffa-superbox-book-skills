@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>style-psychology-experiment · 预览</title>
+<style>
+  :root {
+    --bg: #f8f5ef; --card: #ffffff; --border: #e5dfd1;
+    --text: #2a2825; --muted: #8a8377;
+    --red: #c84444; --blue: #2f6ec4; --green: #4a8a3e; --twist: #b8430e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 16px;
+    background: var(--bg); color: var(--text);
+    font: 14px/1.7 "Songti SC", "Iowan Old Style", "PingFang SC", "Hiragino Sans GB", serif;
+    display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
+  }
+  .phone {
+    width: 360px; background: var(--bg);
+    border-radius: 28px; padding: 24px 20px; min-height: 720px;
+    border: 1px solid var(--border);
+  }
+  .hero {
+    border-bottom: 2px solid var(--text); padding-bottom: 18px; margin-bottom: 24px;
+  }
+  .hero-num   { font-size: 11px; color: var(--muted); letter-spacing: 2px; }
+  .hero-title { font-size: 28px; line-height: 1.2; margin-top: 6px; }
+  .hero-sub   { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 20px 22px; margin-bottom: 20px;
+  }
+  .exp-num   { font-size: 11px; color: var(--blue); letter-spacing: 2px; }
+  .card-title { font-size: 17px; font-weight: 500; margin: 6px 0 8px; line-height: 1.4; }
+  .body { font-size: 14px; color: var(--text); line-height: 1.75; }
+  .muted { color: var(--muted); }
+  .red { color: var(--red); }
+  .green { color: var(--green); }
+  .big {
+    font-size: 36px; font-weight: 500; color: var(--text); letter-spacing: 1px;
+  }
+  /* Quiz options — large letter circles */
+  .opt {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 16px; border: 1px solid var(--border);
+    border-radius: 4px; margin-bottom: 10px;
+    background: var(--card); font-size: 14px;
+  }
+  .opt-letter {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--bg); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: var(--text); flex-shrink: 0;
+  }
+  .opt.correct {
+    border-color: var(--green); color: var(--green);
+  }
+  .opt.correct .opt-letter {
+    background: var(--green); color: white; border-color: var(--green);
+  }
+  .opt.wrong {
+    border-color: var(--red); color: var(--red);
+  }
+  .opt.wrong .opt-letter {
+    background: var(--red); color: white; border-color: var(--red);
+  }
+  .twist-divider {
+    border-top: 1px solid var(--twist); border-bottom: 1px solid var(--twist);
+    padding: 12px 0; margin: 16px 0; color: var(--twist); font-size: 13px;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat {
+    text-align: center; padding: 16px 8px;
+    border: 1px solid var(--border); border-radius: 4px;
+  }
+  .stat-value { font-size: 28px; color: var(--text); font-weight: 500; }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; }
+  .tabbar {
+    margin-top: 16px; display: flex; padding: 12px 0;
+    background: var(--bg); border-top: 1px solid var(--border);
+    justify-content: space-around;
+  }
+  .tab { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+  .tab.sel { color: var(--red); border-bottom: 2px solid var(--red); padding-bottom: 4px; }
+</style>
+</head>
+<body>
+
+  <!-- Phone 1 — 首页(实验目录) -->
+  <div class="phone">
+    <div class="hero">
+      <div class="hero-num">EXPERIMENT — BOOK 1</div>
+      <div class="hero-title">思考,快与慢</div>
+      <div class="hero-sub">Daniel Kahneman · 行为经济学的圣经</div>
+    </div>
+
+    <div class="grid2">
+      <div class="stat">
+        <div class="stat-value">37</div>
+        <div class="stat-label">实验</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">14</div>
+        <div class="stat-label">已完成</div>
+      </div>
+    </div>
+
+    <div style="height: 24px;"></div>
+
+    <div class="card">
+      <div class="exp-num">EXP-1.3</div>
+      <div class="card-title">锚定偏差 · Anchoring</div>
+      <div class="body muted">即使被告知锚是随机的,大多数人仍会被它显著影响。</div>
+      <div class="twist-divider">→ 61% 的 MBA 学生在锚定 65 后给出"高于实际"的估计</div>
+    </div>
+
+    <div class="card">
+      <div class="exp-num">EXP-2.4</div>
+      <div class="card-title">框架效应 · Framing</div>
+      <div class="body muted">"90% 成功率"和"10% 失败率"在临床决策中导致完全不同的选择。</div>
+      <div class="twist-divider">→ 同一组数据,语言改变 = 选择反转</div>
+    </div>
+
+    <div class="card">
+      <div class="exp-num">EXP-3.1</div>
+      <div class="card-title">可得性启发 · Availability</div>
+      <div class="body muted">人脑用"想起来的容易程度"代替"实际概率"。</div>
+      <div class="twist-divider">→ 看完空难新闻后人们高估坠机风险 30 倍</div>
+    </div>
+
+    <div class="tabbar">
+      <div class="tab sel">实验目录</div>
+      <div class="tab">框架</div>
+      <div class="tab">锚定</div>
+      <div class="tab">概率</div>
+      <div class="tab">反直觉</div>
+    </div>
+  </div>
+
+  <!-- Phone 2 — Anchor experiment -->
+  <div class="phone">
+    <div style="border-bottom: 2px solid var(--text); padding-bottom: 12px; margin-bottom: 20px;">
+      <div class="exp-num">EXP-1.3 · ANCHORING</div>
+      <div style="font-size: 22px; line-height: 1.3; margin-top: 6px;">锚定偏差</div>
+    </div>
+
+    <div class="card">
+      <div class="body">
+        请回答下面这道题:在你被告知答案之前,先在心里念一遍这个数字 ——
+      </div>
+      <div class="big" style="text-align:center;margin:24px 0;">65</div>
+      <div class="body">
+        现在请估计:<strong>联合国成员国中,非洲国家的占比是多少?</strong>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;margin-top:20px;justify-content:space-between;">
+        <span class="muted" style="font-size:12px;">0%</span>
+        <div style="flex:1;height:4px;background:var(--border);border-radius:2px;position:relative;">
+          <div style="position:absolute;left:42%;top:-4px;width:12px;height:12px;background:var(--red);border-radius:50%;"></div>
+        </div>
+        <span class="muted" style="font-size:12px;">100%</span>
+      </div>
+      <div style="text-align:center;margin-top:12px;">
+        <span class="big" style="font-size:24px;">42</span><span class="muted">%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="exp-num">实验结果</div>
+      <div style="margin: 16px 0;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+          <div style="width:80px;font-size:12px;color:var(--muted);">锚 = 10</div>
+          <div style="flex:1;height:12px;background:var(--border);position:relative;">
+            <div style="position:absolute;left:0;height:12px;width:25%;background:var(--blue);"></div>
+          </div>
+          <div style="width:36px;text-align:right;font-size:13px;">25%</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+          <div style="width:80px;font-size:12px;color:var(--muted);">锚 = 65</div>
+          <div style="flex:1;height:12px;background:var(--border);position:relative;">
+            <div style="position:absolute;left:0;height:12px;width:45%;background:var(--red);"></div>
+          </div>
+          <div style="width:36px;text-align:right;font-size:13px;">45%</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:80px;font-size:12px;color:var(--muted);">真实值</div>
+          <div style="flex:1;height:12px;background:var(--border);position:relative;">
+            <div style="position:absolute;left:0;height:12px;width:28%;background:var(--green);"></div>
+          </div>
+          <div style="width:36px;text-align:right;font-size:13px;color:var(--green);">28%</div>
+        </div>
+      </div>
+      <div class="twist-divider">
+        即使受试者明确被告知"锚是随机的",平均估计仍被锚拖偏 ±20 个百分点 —— Tversky &amp; Kahneman (1974)
+      </div>
+    </div>
+
+    <div class="tabbar">
+      <div class="tab">实验目录</div>
+      <div class="tab">框架</div>
+      <div class="tab sel">锚定</div>
+      <div class="tab">概率</div>
+      <div class="tab">反直觉</div>
+    </div>
+  </div>
+
+  <!-- Phone 3 — Quiz -->
+  <div class="phone">
+    <div style="border-bottom: 2px solid var(--text); padding-bottom: 12px; margin-bottom: 20px;">
+      <div class="exp-num">EXP-2.4 · FRAMING</div>
+      <div style="font-size: 22px; line-height: 1.3; margin-top: 6px;">框架效应:疗法选择</div>
+    </div>
+
+    <div class="card">
+      <div class="body" style="margin-bottom: 16px;">
+        <strong>情境</strong> · 一种新的呼吸道疾病预期会让 600 人死亡。两种治疗方案,你选哪个?
+      </div>
+
+      <div class="opt correct">
+        <div class="opt-letter">A</div>
+        <div>方案 A:确定救活 200 人</div>
+      </div>
+      <div class="opt">
+        <div class="opt-letter">B</div>
+        <div>方案 B:1/3 概率救活全部 600 人,2/3 概率一个都救不活</div>
+      </div>
+
+      <div class="twist-divider">
+        <strong>72%</strong> 的受试者选 A —— 在"得到"框架下,人是<strong>风险厌恶</strong>的。
+      </div>
+
+      <div class="body" style="margin: 16px 0 12px;">
+        <strong>现在换个说法</strong> —— 同样 600 人,同样两个方案:
+      </div>
+
+      <div class="opt">
+        <div class="opt-letter">A'</div>
+        <div>方案 A':确定会死 400 人</div>
+      </div>
+      <div class="opt wrong">
+        <div class="opt-letter">B'</div>
+        <div>方案 B':1/3 概率没人死,2/3 概率 600 人全死</div>
+      </div>
+
+      <div class="twist-divider">
+        <strong>78%</strong> 的受试者选 B' —— 同一个方案,在"失去"框架下,人变得<strong>追求风险</strong>。
+      </div>
+
+      <div class="body muted" style="font-size:12px;margin-top:14px;">
+        Tversky &amp; Kahneman (1981). "The Framing of Decisions and the Psychology of Choice." Science.
+      </div>
+    </div>
+
+    <div class="tabbar">
+      <div class="tab">实验目录</div>
+      <div class="tab sel">框架</div>
+      <div class="tab">锚定</div>
+      <div class="tab">概率</div>
+      <div class="tab">反直觉</div>
+    </div>
+  </div>
+
+</body>
+</html>

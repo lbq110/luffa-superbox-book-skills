@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>simulator-npv-cycle · 预览</title>
+<style>
+  :root {
+    --bg: #0a1628; --card: #102a4d; --border: #1f3a5f;
+    --text: #e8edf5; --muted: #7a8aa3;
+    --accent: #f0b429; --green: #22c55e; --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 16px;
+    background: var(--bg); color: var(--text);
+    font: 14px/1.55 -apple-system, "PingFang SC", sans-serif;
+    display: flex; justify-content: center;
+  }
+  .phone {
+    width: 380px; background: var(--bg); padding: 20px 16px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+  }
+  .card-h { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .tag { background: var(--accent); color: var(--bg); font-size: 10px; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+  .card-title { font-size: 15px; font-weight: 600; }
+  .body { color: #cbd5e1; font-size: 13px; }
+  .muted { color: var(--muted); }
+  .accent { color: var(--accent); font-weight: 600; }
+  .green { color: var(--green); font-weight: 600; }
+  .red   { color: var(--red);   font-weight: 600; }
+  .pill {
+    display: inline-block; padding: 6px 12px; background: var(--bg);
+    border: 1px solid var(--border); border-radius: 100px; color: #cbd5e1;
+    font-size: 12px; margin: 3px 4px 3px 0; cursor: pointer;
+  }
+  .pill.active { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; }
+  .big {
+    font-size: 36px; font-weight: 700; color: var(--accent); letter-spacing: 1px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--muted); font-weight: 400; font-size: 11px; padding: 6px 0; }
+  td { padding: 10px 0; border-top: 1px solid var(--border); }
+  .cf-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cf {
+    flex: 0 0 auto; min-width: 64px; background: var(--bg);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 8px; text-align: center;
+  }
+  .cf-lab { font-size: 10px; color: var(--muted); }
+  .cf-val { font-size: 14px; color: var(--text); margin-top: 2px; }
+  .slider-track {
+    height: 6px; background: var(--border); border-radius: 3px;
+    position: relative; margin: 12px 0;
+  }
+  .slider-fill {
+    position: absolute; left: 0; top: 0; height: 6px;
+    background: var(--accent); border-radius: 3px;
+  }
+  .slider-knob {
+    position: absolute; top: -5px; width: 16px; height: 16px;
+    background: var(--accent); border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+  <div class="phone">
+
+    <!-- 1 · Concept -->
+    <div class="card">
+      <div class="card-h">
+        <span class="tag">NPV</span>
+        <span class="card-title">现金流净现值 · 周期版</span>
+      </div>
+      <div class="body">
+        公式: <span class="accent">NPV = Σ CF_t / (1+r)^t</span> · 但折现率 r 不是常数,它跟随你处在周期的哪个阶段而变。同一项目,绝望期更贵、乐观期更便宜。
+      </div>
+    </div>
+
+    <!-- 2 · Scenarios -->
+    <div class="card">
+      <div class="card-title" style="font-size:13px;">情景模板</div>
+      <div style="margin-top:8px;">
+        <span class="pill active">希望期反弹</span>
+        <span class="pill">增长期成熟</span>
+        <span class="pill">泡沫追高</span>
+        <span class="pill">科技革命赢家</span>
+      </div>
+      <div class="muted" style="font-size:11px;margin-top:10px;">
+        衰退底部入场:Y1 仍负,Y2 起强劲反弹。对应表 4.1 希望期 +69%。
+      </div>
+    </div>
+
+    <!-- 3 · Inputs -->
+    <div class="card">
+      <div class="card-title" style="font-size:13px;">现金流 (年 0 = 初始投资)</div>
+      <div class="cf-grid" style="margin-top:8px;">
+        <div class="cf"><div class="cf-lab">Y0</div><div class="cf-val red">-100</div></div>
+        <div class="cf"><div class="cf-lab">Y1</div><div class="cf-val red">-5</div></div>
+        <div class="cf"><div class="cf-lab">Y2</div><div class="cf-val">30</div></div>
+        <div class="cf"><div class="cf-lab">Y3</div><div class="cf-val">55</div></div>
+        <div class="cf"><div class="cf-lab">Y4</div><div class="cf-val">70</div></div>
+        <div class="cf"><div class="cf-lab">Y5</div><div class="cf-val">80</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="font-size:13px;">基础折现率 (周期中性)</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin:8px 0;">
+        <div class="big">10.0<span style="font-size:14px;">%</span></div>
+        <span class="pill" style="font-size:10px;margin:0;">📡 用实时 10Y</span>
+      </div>
+      <div class="slider-track">
+        <div class="slider-fill" style="width:50%;"></div>
+        <div class="slider-knob" style="left: calc(50% - 8px);"></div>
+      </div>
+      <div class="muted" style="font-size:11px;">
+        衰退/绝望期 12–18%,正常周期 8–10%,乐观期市场只愿意接受 6–8%。
+      </div>
+    </div>
+
+    <!-- 4 · Result -->
+    <div class="card">
+      <div class="card-title" style="font-size:13px;">实时结果</div>
+      <div style="margin-top:10px;">
+        <span class="big">+38.2</span>
+        <span class="muted" style="margin-left:8px;font-size:12px;">@ 希望期 8.0%</span>
+      </div>
+    </div>
+
+    <!-- 5 · Comparison table -->
+    <div class="card">
+      <div class="card-title" style="font-size:13px;">同一项目 · 4 阶段 NPV</div>
+      <table>
+        <tr><th>阶段</th><th>折现率</th><th>NPV</th></tr>
+        <tr><td><span class="pill" style="margin:0;">绝望期</span></td><td class="muted">14.0%</td><td class="red">-4.5</td></tr>
+        <tr><td><span class="pill active" style="margin:0;">希望期</span></td><td class="muted">8.0%</td><td class="green">+38.2</td></tr>
+        <tr><td><span class="pill" style="margin:0;">增长期</span></td><td class="muted">10.0%</td><td class="green">+13.7</td></tr>
+        <tr><td><span class="pill" style="margin:0;">乐观期</span></td><td class="muted">8.5%</td><td class="green">+29.4</td></tr>
+      </table>
+    </div>
+
+    <!-- 6 · Dynamic insight -->
+    <div class="card">
+      <div class="card-title" style="font-size:13px;">关键观察</div>
+      <div class="body">
+        ⚡ NPV 在不同周期阶段间的跨度极大 (42.7),说明此项目高度久期敏感 —— 高 PE / 远期现金流大的项目,其"估值"几乎只是 r 的函数,而非基本面。
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
