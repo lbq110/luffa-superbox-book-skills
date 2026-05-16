@@ -1,0 +1,62 @@
+<view class="page-wrap">
+
+  <view class="hero">
+    <view class="hero-title">{{bookTitle}}</view>
+    <view class="hero-sub">捕捉书里的反预期,把它玩出来</view>
+    <view wx:if="{{bookEnTitle}}" class="hero-en">{{bookEnTitle}}</view>
+  </view>
+
+  <view wx:if="{{proxyEnabled}}" class="card fred-card">
+    <view class="card-h">
+      <text class="card-tag" style="background:#22c55e;">实时</text>
+      <text class="card-title" style="font-size:28rpx;">当前指标</text>
+      <text class="muted" style="font-size:20rpx;margin-left:auto;" bindtap="refreshPanel">
+        {{panelLoading?'刷新中…':(panelUpdatedAt||'点此刷新')}}
+      </text>
+    </view>
+    <view class="fred-grid">
+      <view wx:for="{{panel}}" wx:key="id" class="fred-cell">
+        <view class="fred-label">{{item.label}}</view>
+        <view class="fred-value">
+          <text>{{item.display||'—'}}</text>
+          <text class="fred-unit">{{item.unit}}</text>
+          <text wx:if="{{item.delta!=null}}" class="fred-delta {{item.deltaSign>0?'up':'down'}}">
+            {{item.deltaSign>0?'▲':'▼'}}{{item.delta}}
+          </text>
+        </view>
+        <view class="fred-note">{{item.note}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">这本互动书在做什么?</view>
+    <view class="card-body">
+      把这本书拆解为可玩的笔记 + 反预期 + 模拟器。一页只装一个想法,改参数就能看到结果反差。
+    </view>
+  </view>
+
+  <view class="section-h">{{chapters.length}} 章 · 每章一份阅读笔记</view>
+
+  <view wx:if="{{chapters.length===0}}" class="card">
+    <view class="card-body muted">
+      章节数据为空。在 data/chapters.js 里填入第一章后,刷新就会出现在这里。
+    </view>
+  </view>
+
+  <view wx:for="{{chapters}}" wx:key="id" class="chapter-item" bindtap="openChapter" data-id="{{item.id}}">
+    <view class="chapter-h-row">
+      <view class="chapter-num">{{item.part}}</view>
+      <view class="chapter-badge">📑 {{item.noteCount}} 张笔记</view>
+    </view>
+    <view class="chapter-title">第{{item.cnNum}}章 · {{item.title}}</view>
+    <view class="chapter-oneline">{{item.oneLine}}</view>
+    <view wx:if="{{item.hook}}" class="twist-hook">⚡ {{item.hook}}</view>
+  </view>
+
+  <view class="divider"></view>
+  <view class="muted" style="text-align:center;font-size:22rpx;padding:24rpx 0;">
+    Luffa SuperBox · luffa-superbox-book-skills
+  </view>
+
+</view>

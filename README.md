@@ -24,7 +24,10 @@ Next time you want to build an interactive book, **don't reinvent the wheel** �
 git clone https://github.com/YOUR-USERNAME/luffa-superbox-book-skills
 cd luffa-superbox-book-skills
 
-# 1. See the working example
+# 0. Browse all skills in your browser (no build tool, no server)
+open index.html
+
+# 1. See a working example end-to-end
 node examples/financial-cycle-mini/test-math.js
 # Open examples/financial-cycle-mini/miniprogram/ in Luffa Cloud-Devtools
 
@@ -40,6 +43,15 @@ cp -r scaffold-native ~/my-book
 cat skills/simulator-npv-cycle/math.js >> ~/my-book/miniprogram/utils/math.js
 ```
 
+## Tooling
+
+```bash
+node scripts/validate-skills.mjs    # validate frontmatter + run every simulator test
+node scripts/build-index.mjs        # regenerate the static index.html picker
+```
+
+Both scripts have zero dependencies — just Node 18+.
+
 ## Repo layout
 
 ```
@@ -48,15 +60,17 @@ luffa-superbox-book-skills/
 ├── scaffold-taro/               Taro + React + TS (TBD; native is preferred)
 │
 ├── skills/                      ⭐ Skill-folder registry (html-anything pattern)
-│   ├── style-financial-quant/   Dark fintech (finance / valuation books)
-│   ├── style-psychology-experiment/ Light experiment look (behavioral econ)
-│   ├── style-business-case-study/  Paper + glass (business case books)
-│   ├── simulator-npv-cycle/     NPV cycle-aware (textbook 13.7236 verified)
-│   ├── simulator-irr-cycle/     IRR Newton-Raphson (textbook 15.24% verified)
-│   ├── simulator-wacc-capm/     WACC + CAPM (textbook 9.00% verified)
-│   ├── simulator-black-scholes/ BSM call/put/delta (textbook 10.4506 verified)
-│   ├── simulator-payoff-multileg/ Multi-leg option payoff
-│   └── simulator-taylor-rule/   Taylor Rule
+│   ├── style-financial-quant/         Dark fintech (finance / valuation books)
+│   ├── style-psychology-experiment/   Light experiment look (behavioral econ)
+│   ├── style-business-case-study/     Paper + glass (business case books)
+│   ├── simulator-npv-cycle/           NPV cycle-aware (textbook 13.7236 ✓)
+│   ├── simulator-irr-cycle/           IRR Newton-Raphson (textbook 15.24% ✓)
+│   ├── simulator-wacc-capm/           WACC + CAPM (textbook 9.00% ✓)
+│   ├── simulator-black-scholes/       BSM call/put/delta (textbook 10.4506 ✓)
+│   ├── simulator-payoff-multileg/     Multi-leg option payoff
+│   ├── simulator-taylor-rule/         Taylor Rule (1993)
+│   ├── simulator-unit-economics/      LTV/CAC SaaS unit economics
+│   └── simulator-anchoring-experiment/ Tversky & Kahneman (1974) anchoring
 │
 ├── schemas/                     Chapter / scenario / simulator JSON Schema
 ├── proxy-templates/             Live-data integrations (3 patterns)
@@ -64,8 +78,15 @@ luffa-superbox-book-skills/
 │   ├── cloudflare-worker/       Vercel equivalent, faster edge
 │   └── github-actions-static/   Free public APIs (Yahoo Finance etc)
 │
-├── examples/financial-cycle-mini/ ⭐ 1 chapter + NPV simulator, importable
+├── examples/
+│   ├── financial-cycle-mini/    ⭐ 《金融周期》Ch.1 + NPV (style-financial-quant)
+│   └── psychology-mini/         ⭐ 《思考快与慢》Ch.11 + anchoring (style-psychology)
 │
+├── scripts/
+│   ├── validate-skills.mjs      One-shot validator (frontmatter + tests + JSON)
+│   └── build-index.mjs          Regenerate index.html picker
+│
+├── index.html                   ⭐ Static skill picker (open in any browser)
 ├── docs/                        Architecture + per-phase guides
 ├── checklists/                  ☐ Lists for 7 phases
 └── LICENSE                      Apache-2.0

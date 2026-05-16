@@ -81,6 +81,19 @@ console.log('✓ all checks pass');
 ```
 
 PR 前确认 `node skills/simulator-<name>/test.js` 全绿。
+**或者**跑一键 validator,会校验 frontmatter + 跑所有 simulator 测试:
+
+```bash
+node scripts/validate-skills.mjs
+```
+
+加完 skill 后记得重新生成静态 picker(它会扫盘把新 skill 写进 manifest):
+
+```bash
+node scripts/build-index.mjs
+```
+
+CI / pre-commit hook 都可以直接调这两个脚本,不需要装任何 npm 依赖。
 
 ### example.html 约定
 

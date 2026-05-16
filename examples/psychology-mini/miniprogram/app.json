@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/chapter/chapter",
+    "pages/simulator/simulator",
+    "pages/twist/twist"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#f8f5ef",
+    "navigationBarTitleText": "思考,快与慢",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8f5ef"
+  },
+  "tabBar": {
+    "color": "#8a8377",
+    "selectedColor": "#c84444",
+    "backgroundColor": "#f8f5ef",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index",         "text": "实验目录" },
+      { "pagePath": "pages/simulator/simulator", "text": "锚定" },
+      { "pagePath": "pages/twist/twist",         "text": "反直觉" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

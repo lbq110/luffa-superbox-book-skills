@@ -1,0 +1,154 @@
+/* Style: psychology-experiment (paper + serif). */
+
+page {
+  background: #f8f5ef;
+  color: #2a2825;
+  font-family: "Songti SC", "Iowan Old Style", "PingFang SC", "Hiragino Sans GB", serif;
+  font-size: 30rpx;
+  line-height: 1.7;
+}
+
+.page-wrap { padding: 36rpx 32rpx 64rpx; }
+
+/* Hero / index */
+.hero {
+  border-bottom: 4rpx solid #2a2825;
+  padding-bottom: 32rpx;
+  margin-bottom: 40rpx;
+}
+.hero-title { font-size: 56rpx; font-weight: 500; color: #2a2825; line-height: 1.2; }
+.hero-sub   { font-size: 24rpx; color: #8a8377; margin-top: 16rpx; font-style: italic; }
+.hero-en    { font-size: 22rpx; color: #2f6ec4; margin-top: 12rpx; letter-spacing: 2rpx; }
+
+/* Card */
+.card {
+  background: #ffffff;
+  border: 1rpx solid #e5dfd1;
+  border-radius: 8rpx;
+  padding: 32rpx 36rpx;
+  margin-bottom: 28rpx;
+}
+.card-h     { display: flex; align-items: center; gap: 16rpx; margin-bottom: 16rpx; }
+.card-tag   { background: transparent; color: #2f6ec4; font-size: 20rpx; padding: 0; letter-spacing: 3rpx; }
+.card-title { font-size: 32rpx; font-weight: 500; color: #2a2825; }
+.card-body  { color: #2a2825; font-size: 26rpx; line-height: 1.75; }
+
+.muted    { color: #8a8377; }
+.accent   { color: #c84444; font-weight: 600; }
+.danger   { color: #c84444; font-weight: 600; }
+.success  { color: #4a8a3e; font-weight: 600; }
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; margin-bottom: 16rpx; }
+.col { flex: 1; }
+
+.divider { height: 1rpx; background: #e5dfd1; margin: 32rpx 0; }
+.section-h { font-size: 28rpx; font-weight: 500; color: #2f6ec4; letter-spacing: 4rpx; margin: 16rpx 0 24rpx; text-transform: uppercase; }
+
+/* Buttons */
+.btn {
+  background: #2a2825; color: #f8f5ef;
+  text-align: center; font-weight: 500;
+  font-size: 28rpx;
+  padding: 20rpx 0; border-radius: 4rpx;
+  letter-spacing: 2rpx;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1rpx solid #e5dfd1;
+  color: #2a2825;
+  padding: 16rpx 24rpx;
+  border-radius: 4rpx;
+  text-align: center;
+  font-size: 26rpx;
+}
+
+/* Scenario buttons (psychology mode = experiment number pills) */
+.phase-pill {
+  display: inline-block; padding: 10rpx 20rpx;
+  background: #f8f5ef; border: 1rpx solid #e5dfd1;
+  border-radius: 4rpx; color: #2a2825;
+  font-size: 24rpx; margin: 6rpx;
+}
+.phase-pill.active {
+  background: #2a2825; color: #f8f5ef;
+  border-color: #2a2825;
+}
+
+.cf-pill {
+  display: inline-flex; flex-direction: column; align-items: stretch;
+  background: #f8f5ef; border: 1rpx solid #e5dfd1;
+  border-radius: 4rpx; padding: 8rpx 16rpx; margin: 6rpx; min-width: 120rpx;
+}
+
+.result-value {
+  font-size: 72rpx; font-weight: 500; color: #2a2825; letter-spacing: 1rpx;
+}
+
+/* Comparison table */
+.table { display: flex; flex-direction: column; }
+.tr    { display: flex; padding: 16rpx 0; border-bottom: 1rpx solid #e5dfd1; }
+.tr.th { font-size: 22rpx; color: #8a8377; letter-spacing: 2rpx; text-transform: uppercase; }
+.td    { flex: 1; }
+
+/* Chapter list cards */
+.chapter-item {
+  background: #ffffff;
+  border: 1rpx solid #e5dfd1;
+  border-radius: 4rpx;
+  padding: 28rpx 32rpx;
+  margin-bottom: 16rpx;
+}
+.chapter-h-row  { display: flex; justify-content: space-between; align-items: center; }
+.chapter-num    { font-size: 22rpx; color: #2f6ec4; letter-spacing: 2rpx; }
+.chapter-badge  { font-size: 20rpx; color: #8a8377; }
+.chapter-title  { font-size: 32rpx; font-weight: 500; color: #2a2825; margin-top: 12rpx; }
+.chapter-oneline{ font-size: 24rpx; color: #2a2825; margin-top: 8rpx; line-height: 1.65; }
+
+/* Twist — orange horizontal-rule (no purple block) */
+.twist-hook {
+  border-top: 1rpx solid #b8430e;
+  border-bottom: 1rpx solid #b8430e;
+  padding: 14rpx 0;
+  margin: 16rpx 0;
+  color: #b8430e;
+  font-size: 24rpx;
+  font-style: italic;
+}
+
+/* Quiz options — large letter, no background */
+.quiz-opt {
+  display: flex; align-items: center; gap: 16rpx;
+  padding: 20rpx 24rpx;
+  background: #ffffff;
+  border: 1rpx solid #e5dfd1;
+  border-radius: 4rpx;
+  margin-bottom: 12rpx;
+  color: #2a2825;
+}
+.quiz-opt.picked.correct {
+  border-color: #4a8a3e;
+  color: #4a8a3e;
+  background: rgba(74, 138, 62, 0.06);
+}
+.quiz-opt.picked.wrong {
+  border-color: #c84444;
+  color: #c84444;
+  background: rgba(200, 68, 68, 0.06);
+}
+
+/* Note cards — left-bar accent per type */
+.note { padding: 24rpx; border-radius: 4rpx; margin-bottom: 16rpx; border: 1rpx solid #e5dfd1; background: #ffffff; }
+.note-insight   { border-left: 4rpx solid #2f6ec4; }
+.note-data      { border-left: 4rpx solid #4a8a3e; }
+.note-case      { border-left: 4rpx solid #8a8377; }
+.note-framework { border-left: 4rpx solid #c97f1a; }
+.note-warning   { border-left: 4rpx solid #c84444; }
+.note-quote     { border-left: 4rpx solid #2a2825; }
+.note-h         { display: flex; align-items: center; gap: 12rpx; font-size: 20rpx; color: #8a8377; letter-spacing: 2rpx; text-transform: uppercase; }
+.note-icon      { font-size: 24rpx; }
+.note-title     { font-size: 30rpx; font-weight: 500; color: #2a2825; margin: 10rpx 0 6rpx; }
+.note-body      { font-size: 26rpx; color: #2a2825; line-height: 1.8; }
+
+.input-wrap  { background: #f8f5ef; border: 1rpx solid #e5dfd1; border-radius: 4rpx; padding: 8rpx 16rpx; }
+.input-label { font-size: 22rpx; color: #8a8377; }
+.input-field { color: #2a2825; font-size: 30rpx; height: 56rpx; }

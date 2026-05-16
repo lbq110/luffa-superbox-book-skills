@@ -20,6 +20,9 @@
 git clone https://github.com/YOUR-USERNAME/luffa-superbox-book-skills
 cd luffa-superbox-book-skills
 
+# 0. 浏览器打开 skill picker(零依赖,直接 file:// 打开)
+open index.html
+
 # 1. 跑 example 看效果
 node examples/financial-cycle-mini/test-math.js
 # 用 Luffa Cloud-Devtools 打开 examples/financial-cycle-mini/miniprogram/
@@ -36,6 +39,15 @@ cp -r scaffold-native ~/my-book
 cat skills/simulator-npv-cycle/math.js >> ~/my-book/miniprogram/utils/math.js
 ```
 
+## 工具
+
+```bash
+node scripts/validate-skills.mjs    # 校验所有 skill 的 frontmatter + 跑所有 simulator 测试
+node scripts/build-index.mjs        # 重新生成 index.html picker
+```
+
+两个脚本都零依赖 — 只要 Node 18+。
+
 ## 仓库结构
 
 ```
@@ -43,16 +55,18 @@ luffa-superbox-book-skills/
 ├── scaffold-native/              ⭐ Native miniprogram 主脚手架 (~25 KB 空骨架)
 ├── scaffold-taro/                Taro + React + TS(待补,优先 native)
 │
-├── skills/                       ⭐ Skill 文件夹注册表(仿 html-anything)
-│   ├── style-financial-quant/   暗色金融视觉(金融周期 / 估值类)
-│   ├── style-psychology-experiment/ 浅色实验风(行为经济 / 心理学类)
-│   ├── style-business-case-study/ 纸质玻璃态(商业案例 / 创业类)
-│   ├── simulator-npv-cycle/     NPV 周期版(教材 13.7236 已验证)
-│   ├── simulator-irr-cycle/     IRR Newton-Raphson(教材 15.24% 已验证)
-│   ├── simulator-wacc-capm/     WACC + CAPM(教材 9.00% 已验证)
-│   ├── simulator-black-scholes/ BSM call/put/delta(教材 10.4506 已验证)
-│   ├── simulator-payoff-multileg/ 期权多腿损益(单腿/价差/跨式)
-│   └── simulator-taylor-rule/   泰勒规则
+├── skills/                       ⭐ Skill 文件夹注册表(仿 html-anything · 11 个)
+│   ├── style-financial-quant/          暗色金融视觉(金融 / 估值类)
+│   ├── style-psychology-experiment/    浅色实验风(行为经济 / 心理学)
+│   ├── style-business-case-study/      纸质玻璃态(商业案例 / 创业)
+│   ├── simulator-npv-cycle/            NPV 周期版(教材 13.7236 ✓)
+│   ├── simulator-irr-cycle/            IRR Newton-Raphson(教材 15.24% ✓)
+│   ├── simulator-wacc-capm/            WACC + CAPM(教材 9.00% ✓)
+│   ├── simulator-black-scholes/        BSM call/put/delta(教材 10.4506 ✓)
+│   ├── simulator-payoff-multileg/      期权多腿损益(单腿/价差/跨式)
+│   ├── simulator-taylor-rule/          泰勒规则(1993)
+│   ├── simulator-unit-economics/       SaaS 单元经济学 LTV/CAC
+│   └── simulator-anchoring-experiment/ Tversky 1974 锚定实验
 │
 ├── schemas/                      数据形状(章节 / 情景 / 模拟器)JSON Schema
 ├── proxy-templates/              实时数据接入 3 种范式
@@ -60,8 +74,15 @@ luffa-superbox-book-skills/
 │   ├── cloudflare-worker/       Vercel 等价方案,边缘更快
 │   └── github-actions-static/   免 key 公开数据(Yahoo Finance 等)
 │
-├── examples/financial-cycle-mini/ ⭐ 1 章 + NPV simulator,可直接导入 IDE
+├── examples/
+│   ├── financial-cycle-mini/    ⭐ 《金融周期》Ch.1 + NPV (暗色金融风)
+│   └── psychology-mini/         ⭐ 《思考快与慢》Ch.11 + 锚定 (浅色实验风)
 │
+├── scripts/
+│   ├── validate-skills.mjs      一键校验(frontmatter + 测试 + JSON)
+│   └── build-index.mjs          重新生成 index.html picker
+│
+├── index.html                   ⭐ 静态 skill picker(任何浏览器直接打开)
 ├── docs/                         架构 + 各 Phase 详细文档
 ├── checklists/                   7 个 Phase 的 ☐ 清单
 └── LICENSE                       Apache-2.0

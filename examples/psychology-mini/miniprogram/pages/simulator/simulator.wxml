@@ -1,0 +1,115 @@
+<view class="page-wrap" wx:if="{{sim}}">
+
+  <!-- 1. Concept card -->
+  <view class="card">
+    <view class="card-h">
+      <text class="card-tag">{{sim.tabLabel || sim.key}}</text>
+      <text class="card-title">{{sim.title}}</text>
+    </view>
+    <view class="card-body">
+      公式: <text class="accent">{{sim.formula}}</text> · {{sim.intro}}
+    </view>
+  </view>
+
+  <!-- 2. Scenario buttons -->
+  <view wx:if="{{sim.scenarios.length}}" class="card">
+    <view class="card-title" style="font-size:28rpx;">情景模板</view>
+    <view style="margin-top:12rpx;">
+      <view wx:for="{{sim.scenarios}}" wx:key="name"
+            class="phase-pill {{currentScenario===item.name?'active':''}}"
+            bindtap="onScenarioTap" data-name="{{item.name}}">{{item.name}}</view>
+    </view>
+    <view class="muted" style="margin-top:16rpx;font-size:22rpx;">{{scenarioDesc}}</view>
+  </view>
+
+  <!-- 3. Inputs -->
+  <view class="card">
+    <view class="card-title" style="font-size:28rpx;">参数</view>
+    <block wx:for="{{sim.inputs}}" wx:for-item="input" wx:key="key">
+
+      <!-- slider input -->
+      <view wx:if="{{input.type==='slider'}}" style="margin-top:24rpx;">
+        <view class="row">
+          <text class="input-label">{{input.label}}</text>
+          <text class="accent">{{paramValues[input.key]}}{{input.unit||''}}</text>
+        </view>
+        <slider min="{{input.min}}" max="{{input.max}}" step="{{input.step}}"
+                value="{{paramValues[input.key]}}"
+                activeColor="#f0b429" backgroundColor="#1f3a5f"
+                block-color="#f0b429" block-size="20"
+                data-key="{{input.key}}" bindchange="onSliderChange" />
+        <view wx:if="{{input.hint}}" class="muted" style="font-size:22rpx;">{{input.hint}}</view>
+      </view>
+
+      <!-- number input -->
+      <view wx:elif="{{input.type==='number'}}" style="margin-top:16rpx;">
+        <text class="input-label">{{input.label}}</text>
+        <view class="input-wrap">
+          <input class="input-field" type="digit" value="{{paramValues[input.key]}}"
+                 data-key="{{input.key}}" bindinput="onCfChange" data-idx="0" />
+        </view>
+      </view>
+
+      <!-- cashflows input -->
+      <view wx:elif="{{input.type==='cashflows'}}" style="margin-top:16rpx;">
+        <text class="input-label">{{input.label}}</text>
+        <view style="display:flex;flex-wrap:wrap;margin-top:8rpx;">
+          <view wx:for="{{paramValues[input.key]}}" wx:for-item="cf" wx:for-index="i" wx:key="*this" class="cf-pill">
+            <text class="muted" style="font-size:20rpx;">Y{{i}}</text>
+            <input class="input-field" type="digit" value="{{cf}}"
+                   data-idx="{{i}}" data-key="{{input.key}}" bindinput="onCfChange" />
+          </view>
+        </view>
+      </view>
+
+    </block>
+
+    <view wx:if="{{sim.liveData && proxyEnabled}}" style="margin-top:24rpx;">
+      <view class="btn-ghost" bindtap="syncLive">📡 用实时 {{sim.liveData.series}}</view>
+      <view wx:if="{{liveStatus}}" class="muted" style="font-size:22rpx;margin-top:8rpx;">{{liveStatus}}</view>
+    </view>
+  </view>
+
+  <!-- 4. Live result -->
+  <view wx:if="{{result}}" class="card">
+    <view class="card-title" style="font-size:28rpx;">实时结果</view>
+    <view wx:if="{{result.error}}" class="danger" style="margin-top:16rpx;">{{result.error}}</view>
+    <view wx:else style="margin-top:16rpx;">
+      <text class="result-value">{{result.primary}}</text>
+      <text wx:if="{{result.secondary}}" class="muted" style="margin-left:16rpx;">{{result.secondary}}</text>
+    </view>
+  </view>
+
+  <!-- 5. Comparison table -->
+  <view wx:if="{{result.rows && sim.comparisonTable}}" class="card">
+    <view class="card-title" style="font-size:28rpx;">{{sim.comparisonTable.dimension}} 对照</view>
+    <view class="table">
+      <view class="tr th">
+        <text class="td">{{sim.comparisonTable.dimension}}</text>
+        <text wx:for="{{sim.comparisonTable.columns}}" wx:key="key" class="td">{{item.label}}</text>
+      </view>
+      <view wx:for="{{result.rows}}" wx:key="key" class="tr">
+        <text class="td"><text class="phase-pill {{item.best?'active':''}}">{{item.label}}</text></text>
+        <text wx:for="{{sim.comparisonTable.columns}}" wx:for-item="col" wx:key="key"
+              class="td {{col.key==='npv' && item.npv<0 ? 'danger' : ''}} {{col.key==='npv' && item.npv>0 ? 'success' : ''}}">
+          {{item[col.key + 'Fmt'] || item[col.key]}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. Dynamic insight -->
+  <view wx:if="{{result.insight}}" class="card">
+    <view class="card-title" style="font-size:28rpx;">关键观察</view>
+    <view class="card-body">{{result.insight}}</view>
+  </view>
+
+</view>
+
+<view wx:else class="page-wrap">
+  <view class="card">
+    <view class="card-body muted">
+      data/simulators.js 还没有可用的 simulator。从 skills/simulator-*/ 里挑一个,把它的 math.js 追加到 utils/math.js,然后在 simulators.js 里注册。
+    </view>
+  </view>
+</view>
