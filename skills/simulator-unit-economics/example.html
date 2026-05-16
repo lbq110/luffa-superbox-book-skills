@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>simulator-unit-economics · 预览</title>
+<style>
+  /* Uses style-business-case-study tokens (paper + glass) since this simulator
+     naturally lives in a business-case-style book. */
+  :root {
+    --bg: #f5efe4; --card: rgba(255,255,255,0.7); --card-solid: #ffffff;
+    --border: #d6c9b0; --text: #2b2a26; --muted: #7a7163;
+    --accent: #1a4d6e; --green: #2f7b48; --red: #b8493a; --twist: #c97f1a;
+  }
+  *{box-sizing:border-box;} body{margin:0;padding:40px 16px;background:var(--bg);color:var(--text);font:14px/1.6 "Iowan Old Style","Songti SC",Georgia,serif;display:flex;justify-content:center;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 20%, rgba(255,255,255,0.5), transparent 70%),
+      radial-gradient(ellipse 60% 60% at 80% 90%, rgba(214, 201, 176, 0.4), transparent 70%),
+      var(--bg);}
+  .phone{width:380px;background:rgba(255,255,255,0.4);border-radius:24px;padding:24px 20px;border:1px solid var(--border);min-height:720px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);}
+  .hero{background:var(--card-solid);border:1px solid var(--border);border-radius:6px;padding:20px 22px;margin-bottom:16px;}
+  .hero-num{font-size:10px;color:var(--muted);letter-spacing:4px;text-transform:uppercase;}
+  .hero-title{font-size:22px;line-height:1.2;margin-top:8px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px 18px;margin-bottom:14px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);}
+  .case-meta{font-size:10px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;}
+  .card-title{font-size:15px;font-weight:500;margin:4px 0 6px;}
+  .body{font-size:13px;line-height:1.7;}
+  .muted{color:var(--muted);} .accent{color:var(--accent);} .green{color:var(--green);} .red{color:var(--red);}
+  .pill{display:inline-block;padding:5px 12px;background:transparent;border:1px solid var(--border);border-radius:100px;color:var(--text);font-size:12px;margin:3px 4px 3px 0;}
+  .pill.active{background:var(--accent);color:white;border-color:var(--accent);}
+  .big{font-size:42px;font-weight:500;color:var(--text);letter-spacing:1px;font-family:"Iowan Old Style",Georgia,serif;}
+  .row-input{display:flex;justify-content:space-between;align-items:center;margin:8px 0 4px;font-size:12.5px;}
+  .slider-track{height:5px;background:var(--border);border-radius:3px;position:relative;}
+  .slider-fill{position:absolute;left:0;top:0;height:5px;background:var(--accent);border-radius:3px;}
+  .ledger{width:100%;font-size:13px;}
+  .ledger td{padding:8px 0;border-bottom:1px solid var(--border);}
+  .ledger td:last-child{text-align:right;}
+  .tag{display:inline-block;padding:2px 12px;font-size:10px;border:1px solid var(--accent);color:var(--accent);border-radius:12px;letter-spacing:1px;text-transform:uppercase;}
+  .tag.warn{border-color:var(--twist);color:var(--twist);}
+  .twist{border-top:1px solid var(--twist);border-bottom:1px solid var(--twist);padding:10px 0;margin:14px 0;color:var(--twist);font-size:12.5px;font-style:italic;}
+  .twist-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+</style></head><body><div class="phone">
+
+  <div class="hero">
+    <div class="hero-num">UNIT ECONOMICS · LTV/CAC</div>
+    <div class="hero-title">这门生意到底赚不赚钱?</div>
+  </div>
+
+  <div class="card">
+    <div class="case-meta">情景模板</div>
+    <div style="margin-top:8px;">
+      <span class="pill">Slack 早期</span>
+      <span class="pill active">Notion 增长期</span>
+      <span class="pill">失血型订阅</span>
+      <span class="pill">Dropbox 病毒</span>
+    </div>
+    <div class="muted" style="font-size:11px;margin-top:8px;">$12/seat, 90% 毛利, 2% 月流失, CAC $96。</div>
+  </div>
+
+  <div class="card">
+    <div class="case-meta">参数</div>
+    <div class="row-input"><span class="muted">客单价 ARPU</span><span class="accent">$12</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:5%;"></div></div>
+    <div class="row-input"><span class="muted">毛利率</span><span class="accent">90%</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:90%;"></div></div>
+    <div class="row-input"><span class="muted">月流失 Churn</span><span class="accent">2.0%</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:13%;"></div></div>
+    <div class="row-input"><span class="muted">获客成本 CAC</span><span class="accent">$96</span></div>
+    <div class="slider-track"><div class="slider-fill" style="width:5%;"></div></div>
+  </div>
+
+  <div class="card" style="background:var(--card-solid);">
+    <div class="case-meta">输出</div>
+    <table class="ledger">
+      <tr><td>LTV</td><td><span class="big" style="font-size:22px;color:var(--green);">$540</span></td></tr>
+      <tr><td>LTV / CAC</td><td><span class="big" style="font-size:26px;color:var(--green);">5.63×</span></td></tr>
+      <tr><td>CAC 回本月数</td><td><span class="big" style="font-size:22px;">8.9</span> <span class="muted">月</span></td></tr>
+      <tr><td>客户生命周期</td><td><span class="big" style="font-size:22px;">50</span> <span class="muted">月</span></td></tr>
+    </table>
+    <div style="margin-top:12px;">
+      <span class="tag">✓ 健康</span>
+      <span class="muted" style="font-size:11px;margin-left:8px;">LTV/CAC ≥ 3 = SaaS 黄金线 ✓</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="case-meta">反事实扫描</div>
+    <table class="ledger">
+      <tr><td>当前</td><td class="muted">5.63×</td></tr>
+      <tr><td>流失 → 1%</td><td class="green">11.25× ★</td></tr>
+      <tr><td>客单价 +50%</td><td class="green">8.44×</td></tr>
+      <tr><td>CAC → 80%</td><td class="green">7.03×</td></tr>
+      <tr><td>毛利 → 95%</td><td class="muted">5.94×</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="twist">
+      <div class="twist-label">教科书 vs 现实</div>
+      教科书:"提价比降流失更值钱。"<br>
+      数学:对 SaaS, 流失 → 一半 让 LTV 翻 2 倍 —— 涨价 50% 只翻 1.5 倍。
+      这就是为什么所有 SaaS 公司都在猛追 Net Revenue Retention,而不是涨价。
+    </div>
+  </div>
+
+</div></body></html>

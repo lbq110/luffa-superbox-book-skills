@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>simulator-anchoring-experiment · 预览</title>
+<style>
+  /* Uses style-psychology-experiment tokens (paper + serif). */
+  :root {
+    --bg: #f8f5ef; --card: #ffffff; --border: #e5dfd1;
+    --text: #2a2825; --muted: #8a8377;
+    --red: #c84444; --blue: #2f6ec4; --green: #4a8a3e; --twist: #b8430e;
+  }
+  *{box-sizing:border-box;} body{margin:0;padding:40px 16px;background:var(--bg);color:var(--text);
+    font:14px/1.7 "Songti SC","Iowan Old Style","PingFang SC",serif;display:flex;justify-content:center;}
+  .phone{width:380px;background:var(--bg);border-radius:28px;padding:24px 20px;min-height:720px;border:1px solid var(--border);}
+  .hero{border-bottom:2px solid var(--text);padding-bottom:18px;margin-bottom:24px;}
+  .hero-num{font-size:11px;color:var(--blue);letter-spacing:2px;}
+  .hero-title{font-size:24px;line-height:1.2;margin-top:6px;}
+  .hero-sub{font-size:13px;color:var(--muted);margin-top:8px;font-style:italic;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:18px 20px;margin-bottom:18px;}
+  .exp-num{font-size:11px;color:var(--blue);letter-spacing:2px;}
+  .card-title{font-size:16px;font-weight:500;margin:4px 0 6px;}
+  .body{font-size:14px;line-height:1.7;}
+  .muted{color:var(--muted);} .red{color:var(--red);} .green{color:var(--green);} .twist{color:var(--twist);}
+  .pill{display:inline-block;padding:6px 12px;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:12.5px;margin:3px 4px 3px 0;}
+  .pill.active{background:var(--text);color:var(--bg);border-color:var(--text);}
+  .big{font-size:42px;font-weight:500;color:var(--text);letter-spacing:1px;}
+  .slider-block{margin: 16px 0 8px;}
+  .slider-track{height:6px;background:var(--border);border-radius:3px;position:relative;}
+  .slider-fill{position:absolute;left:0;top:0;height:6px;background:var(--red);border-radius:3px;}
+  /* The 3-marker number line that visualizes guess / anchor / truth */
+  .number-line { position: relative; height: 56px; margin: 18px 0 10px; }
+  .nl-axis  { position: absolute; left: 8px; right: 8px; top: 28px; height: 1px; background: var(--text); }
+  .nl-tick  { position: absolute; top: 24px; width: 1px; height: 9px; background: var(--muted); }
+  .nl-label { position: absolute; top: 36px; font-size: 10px; color: var(--muted); transform: translateX(-50%); }
+  .nl-marker { position: absolute; top: 0; transform: translateX(-50%); text-align: center; }
+  .nl-dot   { width: 14px; height: 14px; border-radius: 50%; margin: 14px auto 0; }
+  .nl-tag   { font-size: 10px; color: var(--text); margin-top: 4px; }
+
+  .twist-divider {
+    border-top: 1px solid var(--twist); border-bottom: 1px solid var(--twist);
+    padding: 12px 0; margin: 16px 0; color: var(--twist); font-size: 13px; font-style: italic;
+  }
+  .twist-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 6px; }
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  td{padding:8px 0;border-top:1px solid var(--border);}
+</style></head><body><div class="phone">
+
+  <div class="hero">
+    <div class="hero-num">EXPERIMENT · ANCHORING</div>
+    <div class="hero-title">你被一个随机数操纵</div>
+    <div class="hero-sub">Tversky &amp; Kahneman (1974) · Science 185:1124-1131</div>
+  </div>
+
+  <div class="card">
+    <div class="exp-num">SETUP</div>
+    <div class="body" style="margin-top:8px;">
+      转盘转出一个数,你看见它,然后被要求估计 ——<br>
+      <strong>联合国成员国中,非洲国家的占比是多少?</strong>
+    </div>
+    <div style="margin-top:14px;">
+      <span class="pill">锚 = 10</span>
+      <span class="pill">锚 = 45</span>
+      <span class="pill active">锚 = 65</span>
+      <span class="pill">锚 = 90</span>
+      <span class="pill">无锚对照</span>
+    </div>
+    <div class="muted" style="font-size:11px;margin-top:8px;">高锚 · Tversky 1974 实验组中位数 45%</div>
+  </div>
+
+  <div class="card">
+    <div class="exp-num">你的答案</div>
+    <div class="slider-block">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="muted" style="font-size:12px;">0%</span>
+        <span class="big" style="font-size:32px;">45<span style="font-size:18px;color:var(--muted);">%</span></span>
+        <span class="muted" style="font-size:12px;">100%</span>
+      </div>
+      <div class="slider-track" style="margin-top:8px;">
+        <div class="slider-fill" style="width:45%;"></div>
+      </div>
+    </div>
+
+    <div class="number-line">
+      <div class="nl-axis"></div>
+      <!-- truth marker @ 28% -->
+      <div class="nl-marker" style="left:28%;">
+        <div class="nl-dot" style="background:var(--green);"></div>
+        <div class="nl-tag green">真实 28%</div>
+      </div>
+      <!-- user guess @ 45% -->
+      <div class="nl-marker" style="left:45%;">
+        <div class="nl-dot" style="background:var(--red);"></div>
+        <div class="nl-tag red">你 45%</div>
+      </div>
+      <!-- anchor @ 65% -->
+      <div class="nl-marker" style="left:65%;">
+        <div class="nl-dot" style="background:var(--blue);border:2px solid var(--blue);background:white;"></div>
+        <div class="nl-tag" style="color:var(--blue);">锚 65</div>
+      </div>
+    </div>
+
+    <div class="twist-divider">
+      <div class="twist-label">实验结果</div>
+      你被锚 65 拖偏了 <strong>+17pp</strong>(往锚的方向)。即使你知道锚是随机的、和真实答案毫无关系。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="exp-num">1974 各组对比</div>
+    <table>
+      <tr><td class="muted" style="font-size:11px;">锚 = 10</td><td>25%</td><td class="muted" style="font-size:11px;text-align:right;">你 +20pp</td></tr>
+      <tr><td class="muted" style="font-size:11px;">锚 = 45</td><td>35%</td><td class="muted" style="font-size:11px;text-align:right;">你 +10pp</td></tr>
+      <tr style="background:rgba(47,110,196,0.07);"><td class="muted" style="font-size:11px;"><strong>锚 = 65</strong></td><td><strong>45%</strong></td><td class="muted" style="font-size:11px;text-align:right;">你 ±0pp · 这一组</td></tr>
+      <tr><td class="muted" style="font-size:11px;">锚 = 90</td><td>58%</td><td class="muted" style="font-size:11px;text-align:right;">你 -13pp</td></tr>
+    </table>
+    <div class="body muted" style="font-size:12px;margin-top:10px;">
+      Tversky &amp; Kahneman 1974 实验:每组 ~30 人。即使受试者被明确告知"锚是转盘转出的随机数",
+      平均估计仍被锚拖偏约 ±20pp。
+    </div>
+  </div>
+
+</div></body></html>
