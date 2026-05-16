@@ -1,0 +1,76 @@
+.page-wrap { padding: 32rpx 32rpx 64rpx; }
+
+.card {
+  background: var(--card);
+  border: 1rpx solid var(--border);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+.card__head  { display: flex; align-items: center; gap: 16rpx; margin-bottom: 16rpx; }
+.card__title { font-size: 32rpx; font-weight: 600; color: #f8fafc; }
+.card__title.small { font-size: 28rpx; }
+
+.tag {
+  background: var(--accent); color: var(--bg);
+  font-size: 20rpx; padding: 4rpx 12rpx;
+  border-radius: 8rpx; font-weight: 600;
+}
+
+.body   { color: #cbd5e1; font-size: 26rpx; }
+.accent { color: var(--accent); font-weight: 600; }
+.muted  { color: var(--muted); }
+.muted.small { font-size: 22rpx; }
+.danger { color: var(--red); }
+.success { color: var(--green); }
+
+.result { margin-top: 16rpx; }
+.big {
+  font-size: 56rpx; font-weight: 700;
+  color: var(--accent); letter-spacing: 2rpx;
+}
+
+.cf-row  { margin: 16rpx 0; }
+.cf-grid { display: flex; flex-wrap: wrap; margin-top: 12rpx; }
+.cf {
+  background: var(--bg);
+  border: 1rpx solid var(--border);
+  border-radius: 12rpx;
+  padding: 8rpx 16rpx;
+  margin: 6rpx;
+  min-width: 120rpx;
+}
+.cf__lab { display: block; font-size: 22rpx; color: var(--muted); }
+.cf__val { color: #f8fafc; font-size: 30rpx; height: 56rpx; }
+
+.num-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 16rpx 0;
+}
+.num__val {
+  background: var(--bg);
+  border: 1rpx solid var(--border);
+  border-radius: 12rpx;
+  padding: 8rpx 16rpx;
+  color: #f8fafc; font-size: 26rpx; width: 180rpx; text-align: right;
+}
+
+.table { display: flex; flex-direction: column; }
+.tr    { display: flex; padding: 16rpx 0; border-bottom: 1rpx solid var(--border); }
+.tr.th { font-size: 22rpx; color: var(--muted); }
+.td    { flex: 1; }
+.pill  {
+  display: inline-block;
+  padding: 10rpx 20rpx;
+  background: var(--bg);
+  border: 1rpx solid var(--border);
+  border-radius: 100rpx;
+  color: #cbd5e1;
+  font-size: 24rpx;
+}
+.pill--active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  font-weight: 600;
+}

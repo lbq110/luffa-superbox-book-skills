@@ -1,0 +1,31 @@
+.reveal-modal {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; padding: 32rpx;
+}
+.reveal-modal__panel {
+  background: var(--card);
+  border: 1rpx solid var(--border);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  width: 100%; max-width: 600rpx;
+}
+.reveal-modal__title   { display: block; font-size: 30rpx; font-weight: 600; color: var(--accent); }
+.reveal-modal__delta   { display: block; font-size: 48rpx; font-weight: 700; color: var(--text); margin: 16rpx 0; letter-spacing: 2rpx; }
+.reveal-modal__explain { display: block; font-size: 26rpx; color: #cbd5e1; line-height: 1.6; margin: 16rpx 0; }
+.reveal-modal__twist {
+  display: block;
+  border-top: 1rpx solid var(--twist);
+  border-bottom: 1rpx solid var(--twist);
+  padding: 16rpx 0;
+  margin: 16rpx 0;
+  color: var(--twist);
+  font-size: 24rpx;
+}
+.reveal-modal__close {
+  background: var(--accent); color: var(--bg);
+  text-align: center; font-weight: 700;
+  padding: 20rpx 0; border-radius: 12rpx;
+  margin-top: 16rpx;
+}

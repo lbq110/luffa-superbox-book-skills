@@ -1,0 +1,46 @@
+.predict-modal {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  padding: 32rpx;
+}
+.predict-modal__panel {
+  background: var(--card);
+  border: 1rpx solid var(--border);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  width: 100%;
+  max-width: 600rpx;
+}
+.predict-modal__tag {
+  display: inline-block;
+  background: var(--twist);
+  color: white;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-weight: 600;
+}
+.predict-modal__ctx { display: block; font-size: 22rpx; color: var(--muted); margin: 12rpx 0; }
+.predict-modal__q   { display: block; font-size: 28rpx; color: var(--text); margin: 16rpx 0 20rpx; line-height: 1.5; }
+.predict-modal__opt {
+  display: block;
+  padding: 20rpx 24rpx;
+  background: var(--bg);
+  border: 1rpx solid var(--border);
+  border-radius: 12rpx;
+  margin-bottom: 12rpx;
+  color: #cbd5e1;
+  font-size: 26rpx;
+}
+.predict-modal__opt--picked.predict-modal__opt--correct {
+  background: rgba(34,197,94,0.15);
+  border-color: var(--green);
+  color: var(--green);
+}
+.predict-modal__opt--picked.predict-modal__opt--wrong {
+  background: rgba(239,68,68,0.15);
+  border-color: var(--red);
+  color: var(--red);
+}

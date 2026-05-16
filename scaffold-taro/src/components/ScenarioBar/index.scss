@@ -1,0 +1,19 @@
+.scenario-bar { margin: 16rpx 0; }
+.scenario-bar__scroll { white-space: nowrap; }
+.scenario-bar__pill {
+  display: inline-block;
+  padding: 10rpx 24rpx;
+  background: var(--bg);
+  border: 1rpx solid var(--border);
+  border-radius: 100rpx;
+  color: #cbd5e1;
+  font-size: 24rpx;
+  margin: 0 8rpx 0 0;
+}
+.scenario-bar__pill--active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.scenario-bar__desc { color: var(--muted); font-size: 22rpx; margin-top: 12rpx; }

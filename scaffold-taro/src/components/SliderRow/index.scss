@@ -1,0 +1,12 @@
+.slider-row {
+  margin: 24rpx 0;
+}
+.slider-row__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4rpx;
+}
+.slider-row__label { color: var(--muted); font-size: 24rpx; }
+.slider-row__value { color: var(--accent); font-weight: 600; font-size: 28rpx; }
+.slider-row__hint  { color: var(--muted); font-size: 22rpx; margin-top: 4rpx; }

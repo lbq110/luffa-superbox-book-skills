@@ -1,0 +1,23 @@
+/* Design tokens — dark fintech default. Override by replacing with a tokens.json from skills/style-*. */
+
+:root {
+  --bg: #0a1628;
+  --card: #102a4d;
+  --border: #1f3a5f;
+  --text: #e8edf5;
+  --muted: #7a8aa3;
+  --accent: #f0b429;
+  --green: #22c55e;
+  --red: #ef4444;
+  --twist: #a855f7;
+}
+
+page {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-size: 28px;
+  line-height: 1.55;
+}
+
+* { box-sizing: border-box; }
