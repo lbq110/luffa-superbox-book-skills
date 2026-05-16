@@ -52,6 +52,22 @@ node scripts/build-index.mjs        # regenerate the static index.html picker
 
 Both scripts have zero dependencies — just Node 18+.
 
+## Deploy the picker to the public web (with Basic Auth)
+
+See [`deploy/vercel-deploy.md`](deploy/vercel-deploy.md). 30 seconds on Vercel:
+
+```bash
+gh repo create luffa-superbox-book-skills --public --source=. --push
+# Then on vercel.com:
+#   1. Import the GitHub repo
+#   2. Add env vars AUTH_USER + AUTH_PASS
+#   3. Deploy → done
+```
+
+`middleware.js` wraps every request in HTTP Basic Auth, so anyone visiting
+`https://<your-project>.vercel.app/` gets a password prompt before seeing the
+picker. Credentials live in Vercel env vars, never in git.
+
 ## Repo layout
 
 ```

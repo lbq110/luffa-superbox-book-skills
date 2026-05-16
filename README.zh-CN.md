@@ -48,6 +48,21 @@ node scripts/build-index.mjs        # 重新生成 index.html picker
 
 两个脚本都零依赖 — 只要 Node 18+。
 
+## 把 picker 部署到公网(带密码)
+
+完整说明在 [`deploy/vercel-deploy.md`](deploy/vercel-deploy.md)。Vercel 30 秒上线:
+
+```bash
+gh repo create luffa-superbox-book-skills --public --source=. --push
+# 然后在 vercel.com:
+#   1. Import 这个 GitHub 仓库
+#   2. 加 env 变量 AUTH_USER + AUTH_PASS
+#   3. Deploy → 完成
+```
+
+`middleware.js` 在 Vercel Edge 上拦截所有请求做 HTTP Basic Auth ——
+访问 `https://<your-project>.vercel.app/` 会先弹密码框。密码走 env 变量,绝不进 git。
+
 ## 仓库结构
 
 ```

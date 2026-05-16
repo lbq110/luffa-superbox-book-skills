@@ -2,8 +2,10 @@ node_modules/
 .DS_Store
 .env
 .env.local
+.env.*.local
 .vercel/
 .wrangler/
 dist/
 *.log
 .luffa/
+DEPLOY_SECRETS.local.md
